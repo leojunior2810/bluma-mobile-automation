@@ -40,6 +40,33 @@ src
         └── features
 ```
 
+## Local Configuration
+
+The tracked file `src/main/resources/config/config.properties` is intentionally safe for a public repository and must keep placeholder credentials.
+
+Use `src/main/resources/config/config.local.properties` for machine-specific values such as:
+
+- real device name
+- `udid`
+- real test email
+- real test password
+
+This local file is ignored by Git and overrides the base configuration automatically at runtime.
+
+Create your local file from the example template:
+
+```bash
+cp src/main/resources/config/config.local.properties.example src/main/resources/config/config.local.properties
+```
+
+Then update the values inside `config.local.properties` with your local device and credential data.
+
+You can also override values through JVM system properties when needed, for example:
+
+```bash
+mvn test -DtestEmail=your.email@example.com -DtestPassword=your-password
+```
+
 ## Framework Highlights
 
 - Thread-safe driver lifecycle with `ThreadLocal`

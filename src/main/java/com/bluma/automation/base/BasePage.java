@@ -36,6 +36,10 @@ public abstract class BasePage {
         return mobileActions.isDisplayed(locator);
     }
 
+    protected boolean isPresent(By locator) {
+        return !driver.findElements(locator).isEmpty();
+    }
+
     protected WebElement waitForVisibility(By locator) {
         return waitUtils.waitForVisibility(locator);
     }
@@ -46,6 +50,10 @@ public abstract class BasePage {
 
     protected void hideKeyboardIfVisible() {
         mobileActions.hideKeyboardIfVisible();
+    }
+
+    protected void tapByScreenPercentage(double xPercentage, double yPercentage) {
+        mobileActions.tapByScreenPercentage(xPercentage, yPercentage);
     }
 
     protected By exactText(String text) {

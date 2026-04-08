@@ -1,0 +1,4 @@
+deviceName=Android Device
+udid=YOUR_DEVICE_UDID
+testEmail=your.real.email@example.com
+testPassword=your-real-password
