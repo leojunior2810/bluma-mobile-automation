@@ -7,10 +7,12 @@ import java.util.Properties;
 public final class ConfigReader {
 
     private static final String CONFIG_FILE = "config/config.properties";
+    private static final String LOCAL_CONFIG_FILE = "config/config.local.properties";
     private final Properties properties;
 
     private ConfigReader() {
         this.properties = PropertiesLoader.load(CONFIG_FILE);
+        this.properties.putAll(PropertiesLoader.loadOptional(LOCAL_CONFIG_FILE));
     }
 
     private static class Holder {

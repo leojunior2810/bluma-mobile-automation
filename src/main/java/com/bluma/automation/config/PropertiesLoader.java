@@ -24,4 +24,19 @@ public final class PropertiesLoader {
             throw new UncheckedIOException("Unable to load property file: " + classpathLocation, exception);
         }
     }
+
+    public static Properties loadOptional(String classpathLocation) {
+        Properties properties = new Properties();
+
+        try (InputStream inputStream = PropertiesLoader.class.getClassLoader().getResourceAsStream(classpathLocation)) {
+            if (inputStream == null) {
+                return properties;
+            }
+
+            properties.load(inputStream);
+            return properties;
+        } catch (IOException exception) {
+            throw new UncheckedIOException("Unable to load property file: " + classpathLocation, exception);
+        }
+    }
 }

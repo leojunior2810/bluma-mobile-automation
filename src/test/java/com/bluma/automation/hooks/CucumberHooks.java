@@ -5,6 +5,7 @@ import com.bluma.automation.driver.DriverManager;
 import com.bluma.automation.reports.ReportManager;
 import com.bluma.automation.utils.ScreenshotUtils;
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.LocksDevice;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
@@ -16,6 +17,7 @@ public class CucumberHooks extends BaseTest {
         ReportManager.startScenario(scenario.getName(), scenario.getSourceTagNames());
         ReportManager.logInfo("Starting scenario: " + scenario.getName());
         initializeDriverSession();
+        unlockDeviceIfNeeded();
     }
 
     @After(order = 0)
@@ -52,6 +54,15 @@ public class CucumberHooks extends BaseTest {
             return DriverManager.getDriver();
         } catch (IllegalStateException exception) {
             return null;
+        }
+    }
+
+    private void unlockDeviceIfNeeded() {
+        AppiumDriver driver = getInitializedDriver();
+
+        if (driver instanceof LocksDevice locksDevice && locksDevice.isDeviceLocked()) {
+            ReportManager.logInfo("Unlocking the device before the scenario starts.");
+            locksDevice.unlockDevice();
         }
     }
 }
